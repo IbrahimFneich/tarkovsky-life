@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarkovsky Life</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="An unofficial scrolling tribute to the work and life of Andrei Tarkovsky. Seven films, each played as one long take that you scroll through.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx-on');</script>
+</head>
+<body>
+
+<button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open the chapter index"><i></i><i></i><i></i></button>
+<p class="side-label mono" id="side" aria-hidden="true"></p>
+<div class="hud mono" id="hud" aria-hidden="true"><span id="hud-film">Opening</span><span id="hud-tc">00:00:00:00</span><span id="hud-note">24 fps</span></div>
+<button class="sound-btn mono" id="sound" aria-pressed="false">Sound off</button>
+<dialog class="menu" id="menu" aria-label="Chapters">
+  <form method="dialog"><button class="menu-x" aria-label="Close the chapter index">Close</button></form>
+  <p class="mono menu-k">Work and life of Andrei Tarkovsky</p>
+  <ol class="menu-list" id="menu-list"></ol>
+</dialog>
+<dialog class="notes" id="notes" aria-label="What is new"></dialog>
+
+<main>
+
+<!-- ============ COVER ============ -->
+<header class="scene cover" id="top" data-sound="hush" data-scene="field">
+  <div class="stage">
+    <canvas class="cv" aria-hidden="true"></canvas>
+    <p class="cover-meta mono"><span>Work and life of Andrei Tarkovsky</span><span lang="ru">Андрей Тарковский · 1932–1986</span></p>
+    <h1 class="cover-word" aria-label="Tarkovsky"><span class="cw" data-fx="ls .7em .12em 0 .26 out | bl 30px 0px 0 .2 | o 0 1 0 .14 | o 1 0 .5 .62">Tarkovsky</span></h1>
+    <p class="cover-line l1" data-fx="o 0 1 .2 .27 | y 40px 0px .2 .3 out | o 1 0 .5 .58">Born in Zavrazhye, on the Volga, on 4 April 1932.</p>
+    <p class="cover-line l2" data-fx="o 0 1 .3 .37 | y 40px 0px .3 .4 out | o 1 0 .5 .58">Seven films in twenty-four years. Water, fire, wind, earth, and the time it takes to look at them.</p>
+    <p class="cover-hint mono" data-fx="o 1 0 0 .05">Scroll slowly. Every scene here is one take.</p>
+  </div>
+</header>
+
+<!-- ============ PROLOGUE ============ -->
+<section class="band paper intro" id="intro" data-sound="hush" data-label="Prologue">
+  <div class="wrap">
+    <p class="kicker mono">Prologue</p>
+    <p class="statement" data-words>Andrei Tarkovsky made seven feature films. In them a camera moves slowly across water, grass, rain and fire, and stays longer than you expect. He said a director's work was sculpting in time. So on this page each film gets one long take of its own, and your scroll is the camera.</p>
+    <figure class="intro-ph"><img src="assets/tarkovsky-1980.jpg" alt="Andrei Tarkovsky in a knitted hat and a sheepskin collar, with a moustache, looking past the camera" width="1074" height="1200" loading="lazy"><figcaption class="mono">Moscow, 1980. Photo: Boris Baldin, CC BY-SA 4.0</figcaption></figure>
+    <ul class="facts">
+      <li><b data-total="films" data-roll>7</b><span>feature films, 1962 to 1986</span></li>
+      <li><b data-total="hours" data-roll>16</b><span>hours of running time, back to back</span></li>
+      <li><b data-total="years" data-roll>24</b><span>years between the first and the last</span></li>
+      <li><b data-roll>54</b><span>years he lived</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section class="band paper life" id="life" data-sound="hush" data-label="Life">
+  <div class="scene tl" style="--len:1300vh">
+    <div class="stage tl-stage">
+      <p class="tl-head mono">Life</p>
+      <article class="ev"><p class="ev-y">1932</p><div class="ev-t"><p>Born on 4 April in Zavrazhye, a village on the Volga. His father, Arseny Tarkovsky, is a poet. His mother, Maria Vishnyakova, works as a proofreader at a printing house in Moscow.</p></div><figure class="ev-f frame photo" style="--gw:.7"><img src="assets/zavrazhye.jpg" alt="A long wooden house with a metal roof behind a garden path, the Tarkovsky museum in Zavrazhye" width="1200" height="920" loading="lazy"><figcaption class="mono">The museum in Zavrazhye, 2012. Photo: Скульптуры, CC BY-SA 4.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">1937</p><div class="ev-t"><p>His father leaves the family. Andrei and his sister Marina grow up with their mother in Moscow. The summers before the war, in a house in the country, are the ones he will film in <em>Mirror</em>.</p></div><figure class="ev-f frame photo" style="--gw:.5"><img src="assets/arseny-1930s.jpg" alt="Arseny Tarkovsky as a young man, looking down, leaning against a tree trunk" width="892" height="1200" loading="lazy"><figcaption class="mono">His father, Arseny Tarkovsky, in the 1930s. Photographer unknown, public domain</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">1941</p><div class="ev-t"><p>War. The children live in evacuation with their mother in Yuryevets, on the Volga, until 1943. Their father volunteers for the front and loses a leg.</p></div><figure class="ev-f frame bw" style="--gw:.44"><span>Yuryevets</span></figure></article>
+      <article class="ev"><p class="ev-y">1951</p><div class="ev-t"><p>Studies Arabic at the Moscow Institute of Oriental Studies. He does not finish.</p></div><figure class="ev-f frame" style="--gw:.38"><span lang="ar" dir="rtl">عربي</span></figure></article>
+      <article class="ev"><p class="ev-y">1953</p><div class="ev-t"><p>Spends about a year as a prospector with a geological expedition on the Kureyka river, in the Siberian taiga. When he comes back he applies to film school.</p></div><figure class="ev-f frame" style="--gw:.42"><span>Taiga</span></figure></article>
+      <article class="ev"><p class="ev-y">1954</p><div class="ev-t"><p>Enters VGIK, the state film school in Moscow, in the directing class of Mikhail Romm. Vasily Shukshin is a fellow student.</p></div><figure class="ev-f frame" style="--gw:.4"><span>VGIK</span></figure></article>
+      <article class="ev"><p class="ev-y">1961</p><div class="ev-t"><p>His diploma film, <em>The Steamroller and the Violin</em>, written with Andrei Konchalovsky, wins first prize at a student film festival in New York.</p></div><figure class="ev-f frame" style="--gw:.44"><span>46 min</span></figure></article>
+      <article class="ev"><p class="ev-y">1962</p><div class="ev-t"><p><em>Ivan's Childhood</em> shares the Golden Lion in Venice. He is thirty. His first son, Arseny, is born that autumn. The same year his father, at 55, publishes his first book of poems.</p></div><figure class="ev-f frame bw" style="--gw:.5"><span>Golden<br>Lion</span></figure></article>
+      <article class="ev"><p class="ev-y">1966</p><div class="ev-t"><p><em>Andrei Rublev</em> is finished and shown once in Moscow. Then it is shelved. Soviet cinemas get it late in 1971.</p></div><figure class="ev-f frame wide" style="--gw:.7"><span>Shelved</span></figure></article>
+      <article class="ev"><p class="ev-y">1970</p><div class="ev-t"><p>Marries Larisa Kizilova. Their son Andrei is born on 7 August. On 30 April he begins the diary he will keep until two weeks before his death.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Diary</span></figure></article>
+      <article class="ev"><p class="ev-y">1972</p><div class="ev-t"><p><em>Solaris</em> wins the Grand Prix Spécial du Jury at Cannes.</p></div><figure class="ev-f frame wide" style="--gw:.66"><span>Cannes</span></figure></article>
+      <article class="ev"><p class="ev-y">1975</p><div class="ev-t"><p><em>Mirror</em>, the film about his mother, his father and his own childhood, is released in 73 copies.</p></div><figure class="ev-f frame" style="--gw:.44"><span lang="ru">Зеркало</span></figure></article>
+      <article class="ev"><p class="ev-y">1977</p><div class="ev-t"><p>Stages <em>Hamlet</em> in Moscow with Anatoly Solonitsyn. Shoots <em>Stalker</em> in Estonia; the film comes back from the laboratory ruined.</p></div><figure class="ev-f frame" style="--gw:.42"><span>Lost</span></figure></article>
+      <article class="ev"><p class="ev-y">1978</p><div class="ev-t"><p>A heart attack in April. In the summer he shoots <em>Stalker</em> again, from the start.</p></div><figure class="ev-f frame" style="--gw:.42"><span>Again</span></figure></article>
+      <article class="ev"><p class="ev-y">1982</p><div class="ev-t"><p>On 7 March he flies to Rome to make <em>Nostalghia</em>. He will not see Moscow again.</p></div><figure class="ev-f frame" style="--gw:.44"><span>Italy</span></figure></article>
+      <article class="ev"><p class="ev-y">1984</p><div class="ev-t"><p>On 10 July, in Milan, he tells a press conference that he is not going back to the Soviet Union. His son is still in Moscow and is refused permission to leave. At home his films are taken off the screens.</p></div><figure class="ev-f frame" style="--gw:.42"><span>Milan<br>10 July</span></figure></article>
+      <article class="ev"><p class="ev-y">1985</p><div class="ev-t"><p>Shoots <em>The Sacrifice</em> on the island of Gotland in the summer. In December doctors find lung cancer.</p></div><figure class="ev-f frame" style="--gw:.44"><span>Gotland</span></figure></article>
+      <article class="ev"><p class="ev-y">1986</p><div class="ev-t"><p>In January his son is let out and reaches Paris. In May the boy collects his father's prize at Cannes. Andrei Tarkovsky dies in a clinic at Neuilly-sur-Seine, outside Paris, on 29 December. He is 54.</p></div><figure class="ev-f frame photo" style="--gw:.7"><img src="assets/grave.jpg" alt="A dark stone with a carved cross, and flowers on a grave among white crosses under trees" width="1600" height="1200" loading="lazy"><figcaption class="mono">His grave at Sainte-Geneviève-des-Bois, 2023. Photo: Antoine Rex, CC0</figcaption></figure></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW HE WORKED ============ -->
+<section class="band ink onset" id="method" data-sound="hush" data-label="Sculpting in time">
+  <div class="wrap">
+    <p class="kicker mono">In his own words, from his book</p>
+    <h2 class="sect-h" data-words>Sculpting in time</h2>
+    <ol class="rules">
+      <li data-fx="x -40vw 0vw .1 .45 out | o 0 1 .1 .4"><b>Time.</b><span>“What is the essence of the director's work? We could define it as sculpting in time.”</span></li>
+      <li data-fx="x 40vw 0vw .14 .5 out | o 0 1 .14 .45"><b>Rhythm.</b><span>“The dominant, all-powerful factor of the film image is rhythm, expressing the course of time within the frame.”</span></li>
+      <li data-fx="x -40vw 0vw .18 .55 out | o 0 1 .18 .5"><b>Rain.</b><span>“Rain, fire, water, snow, dew, the driving ground wind: all are part of the material setting in which we dwell; I would even say of the truth of our lives.”</span></li>
+      <li data-fx="x 40vw 0vw .22 .6 out | o 0 1 .22 .55"><b>No symbols.</b><span>“The Zone doesn't symbolise anything, any more than anything else does in my films: the zone is a zone, it's life, and as he makes his way across it a man may break down or he may come through.”</span></li>
+      <li data-fx="x -40vw 0vw .26 .65 out | o 0 1 .26 .6"><b>What art is for.</b><span>“The aim of art is to prepare a person for death, to plough and harrow his soul, rendering it capable of turning to good.”</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PRELUDE: THE STEAMROLLER AND THE VIOLIN ============ -->
+<section class="band prelude" id="prelude" data-sound="roller" data-label="Prelude: the diploma film">
+  <div class="wrap body">
+    <p class="kicker mono">Prelude · 1961 · 46 min · <span lang="ru">Каток и скрипка</span></p>
+    <h2 class="sect-h" data-words>The Steamroller and the Violin</h2>
+    <p class="logline">Sasha is seven and carries a violin case past the boys who bully him. Sergei drives a steamroller in the yard. For one day they are friends.</p>
+    <div class="cols">
+      <p>Sergei lets the boy drive the roller. They watch a wrecking ball take down an old house, eat lunch, get caught in the rain, and Sasha plays for him. They agree to go to the cinema that evening. Sasha's mother does not let him out.</p>
+      <p>This is the film Tarkovsky made to graduate, in colour, at Mosfilm. He wrote it with Andrei Konchalovsky. Vadim Yusov photographed it and Vyacheslav Ovchinnikov wrote the music; both stayed for the next two films. Puddles, mirrors and light thrown by water are already in it.</p>
+    </div>
+  </div>
+  <div class="scene sig" data-scene="roller"><div class="stage"></div></div>
+</section>
+
+<!-- ============ 01 IVAN'S CHILDHOOD ============ -->
+<section class="chapter ch-ivan" id="ivan" data-sound="ivan" data-title="Ivan's Childhood" data-year="1962" data-min="95" data-format="Black and white" data-dp="Vadim Yusov" data-made="USSR" data-prize="Golden Lion, Venice (shared)">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>01</span><span>1962</span><span>95 min</span><span lang="ru">Иваново детство</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Ivan's Childhood</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A twelve-year-old scout, and the summers he dreams of.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Ivan is twelve. His family is dead, and at night he crosses the river to spy on the German lines. When he sleeps, he is a child again.</p>
+    <div class="cols">
+      <p>It is a war film told from inside a boy's head. Four dreams cut into it: a cuckoo and a flight over the trees, a well with a star at the bottom, a lorry of apples in the rain, a run along a beach. The officers who look after him want to send him to a military school. He refuses, and goes back across the water.</p>
+      <p>Tarkovsky was just out of film school. He took the film over after the studio dismissed its first director and wrote a new version of the script with Andrei Konchalovsky. The dreams were his idea. It shared the Golden Lion in Venice in 1962.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Vladimir Bogomolov, Mikhail Papava</dd></div>
+      <div><dt>Script, uncredited</dt><dd data-people>Andrei Konchalovsky, Andrei Tarkovsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Nikolai Burlyayev, Valentin Zubkov, Evgeny Zharikov, Stepan Krylov, Nikolai Grinko, Valentina Malyavina, Irma Raush</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Vadim Yusov</dd></div>
+      <div><dt>Music</dt><dd data-people>Vyacheslav Ovchinnikov</dd></div>
+      <div><dt>Editing</dt><dd data-people>Lyudmila Feiginova</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Albrecht Dürer</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="ivan"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">Vladimir Bogomolov's story is called “Ivan”. The childhood is Tarkovsky's word.</p>
+    <ul class="stats">
+      <li><b data-roll>95</b><span>minutes</span></li>
+      <li><b data-roll>4</b><span>dreams</span></li>
+      <li><b data-roll>1962</b><span>Golden Lion, Venice, shared</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 02 ANDREI RUBLEV ============ -->
+<section class="chapter ch-rublev" id="rublev" data-sound="rublev" data-title="Andrei Rublev" data-year="1966" data-min="183" data-format="Black and white, colour epilogue" data-dp="Vadim Yusov" data-made="USSR" data-prize="FIPRESCI prize, Cannes 1969">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>02</span><span>1966</span><span>183 min</span><span lang="ru">Андрей Рублёв</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Andrei Rublev</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A painter of icons, and the reasons not to paint.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Russia, 1400 to 1424. A monk who paints icons walks through famine, raids and torture, and stops painting. A boy casting a bell starts him again.</p>
+    <div class="cols">
+      <p>The film has a prologue, eight chapters and an epilogue. Rublev is hardly ever seen with a brush. He watches: a jester arrested, pagans hunted on midsummer night, a cathedral full of people cut down by horsemen. After the raid he takes a vow of silence, and keeps it for years.</p>
+      <p>Tarkovsky wrote it with Andrei Konchalovsky and finished it in 1966. It was shown once in Moscow and then shelved. In 1969 it was screened at Cannes outside the competition and still won the critics' prize. Soviet cinemas got it late in 1971.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Andrei Konchalovsky, Andrei Tarkovsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Anatoly Solonitsyn, Ivan Lapikov, Nikolai Grinko, Nikolai Sergeyev, Irma Raush, Nikolai Burlyayev, Yuri Nazarov, Rolan Bykov, Yuri Nikulin</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Vadim Yusov</dd></div>
+      <div><dt>Music</dt><dd data-people>Vyacheslav Ovchinnikov</dd></div>
+      <div><dt>Editing</dt><dd data-people>Lyudmila Feiginova</dd></div>
+      <div><dt>On the wall</dt><dd>The icons of Andrei Rublev</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="rublev"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">The film is black and white until the bell has rung. Then the icons appear, in colour.</p>
+    <div class="plates"><figure class="plate narrow"><img src="assets/trinity.jpg" alt="Three winged figures in blue, green and red robes seated around a table with a cup, on worn gold" width="1211" height="1500" loading="lazy"><figcaption class="mono">Andrei Rublev, The Trinity, early fifteenth century. Tretyakov Gallery, Moscow. Public domain</figcaption></figure></div>
+    <ul class="stats">
+      <li><b data-roll>183</b><span>minutes</span></li>
+      <li><b data-roll>8</b><span>chapters, 1400 to 1424</span></li>
+      <li><b data-roll>5</b><span>years before Soviet cinemas showed it</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 03 SOLARIS ============ -->
+<section class="chapter ch-solaris" id="solaris" data-sound="solaris" data-title="Solaris" data-year="1972" data-min="166" data-format="Colour, with black and white" data-dp="Vadim Yusov" data-made="USSR" data-prize="Grand Prix Spécial du Jury, Cannes">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>03</span><span>1972</span><span>166 min</span><span lang="ru">Солярис</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Solaris</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A planet that answers with the people you lost.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A psychologist is sent to a space station above an ocean that thinks. On his first morning there, his wife is in the room. She died ten years ago.</p>
+    <div class="cols">
+      <p>The ocean of Solaris reads the sleeping crew and sends each of them a visitor made from memory. Kris Kelvin's is Hari. He sends the first one away in a rocket. The second one learns that she is not Hari, and stays. Most of the film is not about the planet. It is about Earth: a pond, a father's house, a painting of hunters in the snow.</p>
+      <p>The novel is by Stanisław Lem, who argued with Tarkovsky about exactly that. The city of the future is Tokyo's motorways, filmed from a car in 1971. On the station there are thirty seconds of weightlessness, and a candlestick floats.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Friedrich Gorenstein, Andrei Tarkovsky</dd></div>
+      <div><dt>From the novel by</dt><dd>Stanisław Lem</dd></div>
+      <div><dt>Starring</dt><dd data-people>Donatas Banionis, Natalya Bondarchuk, Jüri Järvet, Anatoly Solonitsyn, Vladislav Dvorzhetsky, Nikolai Grinko, Sos Sargsyan</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Vadim Yusov</dd></div>
+      <div><dt>Music</dt><dd data-people>Eduard Artemyev</dd></div>
+      <div><dt>Editing</dt><dd data-people>Lyudmila Feiginova</dd></div>
+      <div><dt>Also heard</dt><dd data-people>Johann Sebastian Bach</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Pieter Bruegel the Elder</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="solaris"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">The last shot rises from the father's house until you can see where the house really is.</p>
+    <div class="plates"><figure class="plate"><img src="assets/hunters.jpg" alt="Hunters and their dogs come over a snowy hill above a frozen valley with skaters, under a green sky" width="1600" height="1138" loading="lazy"><figcaption class="mono">Pieter Bruegel the Elder, The Hunters in the Snow, 1565. Kunsthistorisches Museum, Vienna. Public domain</figcaption></figure></div>
+    <ul class="stats">
+      <li><b data-roll>166</b><span>minutes</span></li>
+      <li><b data-roll>30</b><span>seconds of weightlessness</span></li>
+      <li><b data-roll>1972</b><span>Grand Prix Spécial du Jury, Cannes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 MIRROR ============ -->
+<section class="chapter ch-mirror" id="mirror" data-sound="mirror" data-title="Mirror" data-year="1975" data-min="106" data-format="Colour, black and white, newsreel" data-dp="Georgy Rerberg" data-made="USSR">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>04</span><span>1975</span><span>106 min</span><span lang="ru">Зеркало</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Mirror</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man remembers his mother, out of order.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A man who is never seen remembers: a house in the country before the war, his mother waiting on a fence, a barn on fire, a wife who has his mother's face.</p>
+    <div class="cols">
+      <p>There is no plot to follow. Childhood, the war years and the present are cut together with newsreel: soldiers wading across a lake in 1943, a balloon, Spain. One actress, Margarita Terekhova, plays the mother then and the wife now. Tarkovsky's father, the poet Arseny Tarkovsky, reads his own poems over it. His real mother plays the mother grown old.</p>
+      <p>For the film the family's summer house was built again from photographs, on the foundations that had survived. The crew rented the field in front of it and sowed it with buckwheat, so that it would flower white as he remembered. In the Soviet Union the film was released in 73 copies.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Aleksandr Misharin, Andrei Tarkovsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Margarita Terekhova, Ignat Daniltsev, Oleg Yankovsky, Filipp Yankovsky, Anatoly Solonitsyn, Nikolai Grinko, Alla Demidova, Yuri Nazarov, Larisa Tarkovskaya, Maria Vishnyakova</dd></div>
+      <div><dt>Voice</dt><dd data-people>Innokenty Smoktunovsky</dd></div>
+      <div><dt>Poems</dt><dd data-people>Arseny Tarkovsky</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Georgy Rerberg</dd></div>
+      <div><dt>Music</dt><dd data-people>Eduard Artemyev</dd></div>
+      <div><dt>Editing</dt><dd data-people>Lyudmila Feiginova</dd></div>
+      <div><dt>Also heard</dt><dd data-people>Johann Sebastian Bach, Giovanni Battista Pergolesi, Henry Purcell</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Leonardo da Vinci</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="mirror"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <div class="plates"><figure class="plate"><img src="assets/mirror-set-1974.jpg" alt="A man in a cap and a checked jacket holds a long hose in front of the body of an old aeroplane, in a wood" width="1200" height="816" loading="lazy"><figcaption class="mono">On the set of Mirror at Tuchkovo, 1974. Photo: Igor Gnevashev, Mos.ru, CC BY 4.0</figcaption></figure></div>
+    <blockquote class="q"><p>“Thank you for Mirror. My childhood was like that… Only how did you know about it?”</p><cite class="mono">A woman from Gorky, in a letter he quotes at the start of his book</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>106</b><span>minutes</span></li>
+      <li><b data-roll>1</b><span>house, rebuilt from photographs</span></li>
+      <li><b data-roll>1</b><span>field of buckwheat, sown for the film</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 STALKER ============ -->
+<section class="chapter ch-zone" id="stalker" data-sound="zone" data-title="Stalker" data-year="1979" data-min="161" data-format="Sepia and colour" data-dp="Alexander Knyazhinsky" data-made="USSR, filmed in Estonia" data-prize="Ecumenical Jury award, Cannes 1980 (shared)">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>05</span><span>1979</span><span>161 min</span><span lang="ru">Сталкер</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Stalker</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Three men walk to a room that grants wishes.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A guide takes a writer and a professor into the Zone, a fenced-off country where something happened. At its centre is a room that grants your deepest wish. Not the one you ask for.</p>
+    <div class="cols">
+      <p>Outside the Zone the film is brown. Inside it is green. The way is never straight: the Stalker throws metal nuts tied to strips of bandage, and they walk to where each one lands. Nothing attacks them. They reach the doorway of the Room, and they sit down, and nobody goes in.</p>
+      <p>It was filmed twice. The first year's footage, shot near Tallinn in 1977, came back from the laboratory ruined. Tarkovsky started again in 1978 with a new cinematographer, had a heart attack in April, and finished it. The Zone is two abandoned power stations on an Estonian river. The Strugatsky brothers wrote the script from their novel <em>Roadside Picnic</em>.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Arkady Strugatsky, Boris Strugatsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Alexander Kaidanovsky, Anatoly Solonitsyn, Nikolai Grinko, Alisa Freindlich, Natasha Abramova</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Alexander Knyazhinsky</dd></div>
+      <div><dt>Music</dt><dd data-people>Eduard Artemyev</dd></div>
+      <div><dt>Editing</dt><dd data-people>Lyudmila Feiginova</dd></div>
+      <div><dt>Poems</dt><dd data-people>Arseny Tarkovsky, Fyodor Tyutchev</dd></div>
+      <div><dt>Also heard</dt><dd data-people>Ludwig van Beethoven</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Jan van Eyck (under water)</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="zone"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">In the Zone the straight way is not the short one.</p>
+    <div class="plates"><figure class="plate"><img src="assets/jagala.jpg" alt="A plain two-storey power station building with a tall doorway, among trees, with a grassed pipe running down a slope beside it" width="1600" height="667" loading="lazy"><figcaption class="mono">The power station at Jägala, Estonia, in 2009. The Zone was filmed here. Photo: Hannu, public domain</figcaption></figure></div>
+    <ul class="stats">
+      <li><b data-roll>161</b><span>minutes</span></li>
+      <li><b data-roll>142</b><span>shots in the whole film</span></li>
+      <li><b data-roll>2</b><span>times it was filmed</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 NOSTALGHIA ============ -->
+<section class="chapter ch-candle" id="nostalghia" data-sound="candle" data-title="Nostalghia" data-year="1983" data-min="125" data-format="Colour and black and white" data-dp="Giuseppe Lanci" data-made="Italy, with the USSR" data-prize="Grand Prix du cinéma de création, Cannes">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>06</span><span>1983</span><span>125 min</span><span lang="ru">Ностальгия</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Nostalghia</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A Russian in Italy carries a candle across an empty pool.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A Russian poet is in Tuscany to research a composer who died homesick. He cannot look at one more beautiful thing. A man the town calls mad gives him a candle and a task.</p>
+    <div class="cols">
+      <p>Domenico once locked his family in their house for seven years to save them from the end of the world. Now he wants to save everyone: somebody must carry a lit candle across the hot pool in the square of Bagno Vignoni. When he tries, people pull him out. Gorchakov promises to do it. He crosses the pool, drained that day, in a single unbroken shot that is usually timed at about nine minutes.</p>
+      <p>Tarkovsky wrote it with Tonino Guerra and filmed it in Italy. It was his first film made outside the Soviet Union. At Cannes it shared the Grand Prix du cinéma de création with Robert Bresson. The film is dedicated to the memory of his mother.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Written by</dt><dd data-people>Tonino Guerra, Andrei Tarkovsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Oleg Yankovsky, Erland Josephson, Domiziana Giordano, Patrizia Terreno, Delia Boccardo</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Giuseppe Lanci</dd></div>
+      <div><dt>Poems</dt><dd data-people>Arseny Tarkovsky</dd></div>
+      <div><dt>Also heard</dt><dd data-people>Giuseppe Verdi, Ludwig van Beethoven</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Piero della Francesca</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="candle"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">The title is the Russian word, written the Italian way.</p>
+    <div class="plates"><figure class="plate"><img src="assets/bagno-vignoni.jpg" alt="A rectangular stone pool of green water fills a village square, with stone houses and an arcade around it" width="1600" height="1200" loading="lazy"><figcaption class="mono">The pool in the square of Bagno Vignoni, 2020. Photo: Einaz80, CC BY-SA 4.0</figcaption></figure><figure class="plate"><img src="assets/san-galgano.jpg" alt="The long nave of a Gothic abbey with no roof, open to the sky, with a gravel floor" width="1600" height="1210" loading="lazy"><figcaption class="mono">The abbey of San Galgano, 2019. Photo: Spike, CC BY-SA 4.0</figcaption></figure></div>
+    <ul class="stats">
+      <li><b data-roll>125</b><span>minutes</span></li>
+      <li><b data-roll>1</b><span>shot for the candle, about nine minutes long</span></li>
+      <li><b data-roll>3</b><span>prizes at Cannes, 1983</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXILE ============ -->
+<section class="band exile" id="exile" data-sound="exile" data-label="Exile">
+  <div class="wrap body">
+    <p class="kicker mono">1982 to 1986</p>
+    <h2 class="sect-h" data-words>He does not go home</h2>
+    <p class="logline">He left Moscow to make one film in Italy. He never went back, and for nearly four years his son could not follow him.</p>
+  </div>
+  <div class="scene sig" data-scene="exile"><div class="stage"></div></div>
+</section>
+
+<!-- ============ 07 THE SACRIFICE ============ -->
+<section class="chapter ch-tree" id="sacrifice" data-sound="tree" data-title="The Sacrifice" data-year="1986" data-min="149" data-format="Colour, with black and white" data-dp="Sven Nykvist" data-made="Sweden" data-prize="Grand Prix Spécial du Jury, Cannes">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>07</span><span>1986</span><span>149 min</span><span lang="ru">Жертвоприношение</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Sacrifice</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man offers everything he has to undo a war.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">On his birthday, on a flat Swedish shore, Alexander hears on television that the last war has begun. That night he prays: take everything I have, and put the world back as it was this morning.</p>
+    <div class="cols">
+      <p>In the morning nothing has happened. The telephone works, the family is at breakfast. So he keeps his side of it: he sends them out for a walk, stacks the chairs on the table and burns the house down. An ambulance takes him away. His small son, silent all film after a throat operation, waters the dead tree they planted on the first day, and says his only line.</p>
+      <p>Tarkovsky filmed it on Gotland in the summer of 1985 with Sven Nykvist, Ingmar Bergman's cinematographer, and Erland Josephson, one of Bergman's actors. The house burned twice: the camera jammed the first time, on 4 July, so the crew built it again in two weeks and lit it again on the 19th. He edited the film ill, and did not go to Cannes. His son collected the prize.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written and directed by</dt><dd>Andrei Tarkovsky</dd></div>
+      <div><dt>Starring</dt><dd data-people>Erland Josephson, Susan Fleetwood, Allan Edwall, Guðrún Gísladóttir, Sven Wollter, Valérie Mairesse, Filippa Franzén, Tommy Kjellqvist</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Sven Nykvist</dd></div>
+      <div><dt>Editing</dt><dd data-people>Michał Leszczyłowski, Andrei Tarkovsky</dd></div>
+      <div><dt>Also heard</dt><dd data-people>Johann Sebastian Bach</dd></div>
+      <div><dt>On the wall</dt><dd data-people>Leonardo da Vinci</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="tree"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">He dedicated the film to his son, “with hope and confidence”.</p>
+    <div class="plates"><figure class="plate"><img src="assets/narsholmen.jpg" alt="A flat dry shore with a few low wind-bent trees under a wide sky of white clouds" width="1600" height="1064" loading="lazy"><figcaption class="mono">Närsholmen, Gotland, 2018. The house stood on this shore. Photo: Måns Hagberg, CC BY-SA 4.0</figcaption></figure><figure class="plate"><img src="assets/adoration.jpg" alt="An unfinished brown painting: a woman and child at the centre, a crowd kneeling around them, a tree behind" width="1600" height="1516" loading="lazy"><figcaption class="mono">Leonardo da Vinci, The Adoration of the Magi, 1481. Uffizi, Florence. Public domain</figcaption></figure></div>
+    <ul class="stats">
+      <li><b data-roll>149</b><span>minutes</span></li>
+      <li><b data-roll>2</b><span>houses built, and burned</span></li>
+      <li><b data-roll>4</b><span>prizes at Cannes, 1986</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ THE COMPANY ============ -->
+<section class="band ink company" id="company" data-sound="hush" data-label="The company">
+  <div class="scene co" data-scene="company" data-rest="1" style="--len:520vh">
+    <div class="stage">
+      <div class="co-head">
+        <div>
+          <p class="kicker mono">Directed by Andrei Tarkovsky, with</p>
+          <h2 class="co-h">The company he kept</h2>
+        </div>
+        <p class="co-now"><b id="co-year">1962</b><span id="co-film">Ivan's Childhood</span><i class="mono"><span id="co-n">0</span> regulars so far</i></p>
+      </div>
+      <p class="co-ghost" id="co-ghost" aria-hidden="true">Ivan's Childhood</p>
+      <ol class="crew" id="crew"></ol>
+      <ol class="co-films mono" id="co-films" aria-hidden="true"></ol>
+      <p class="co-note mono">Everyone in two films or more, counted from the credits on this page: actors, crew, his father's poems, and the music and paintings he kept going back to. Each block is one film.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILMOGRAPHY ============ -->
+<section class="band paper films" id="films" data-sound="hush" data-label="Filmography">
+  <div class="wrap">
+    <p class="kicker mono">Filmography</p>
+    <h2 class="sect-h" data-words>Seven films, end to end</h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl"><thead><tr><th>No.</th><th>Film</th><th>Year</th><th>Minutes</th><th>Picture</th><th>Photographed by</th><th>Made in</th><th>Main prize</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="note mono">Running times differ between prints and editions; these are the ones most often given. Not in the table: the diploma film <em>The Steamroller and the Violin</em> (1961, 46 min), two student films, and the documentary <em>Voyage in Time</em>, filmed in Italy in 1979 with Tonino Guerra.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT HE WATCHED ============ -->
+<section class="band paper watched" id="watched" data-sound="hush" data-label="What he watched">
+  <div class="wrap">
+    <p class="kicker mono">16 April 1972 · his own list</p>
+    <h2 class="sect-h" data-words>Ten films he loved</h2>
+    <ol class="ten">
+      <li><b>Diary of a Country Priest</b><span>Robert Bresson</span></li>
+      <li><b>Winter Light</b><span>Ingmar Bergman</span></li>
+      <li><b>Nazarín</b><span>Luis Buñuel</span></li>
+      <li><b>Wild Strawberries</b><span>Ingmar Bergman</span></li>
+      <li><b>City Lights</b><span>Charlie Chaplin</span></li>
+      <li><b>Ugetsu Monogatari</b><span>Kenji Mizoguchi</span></li>
+      <li><b>Seven Samurai</b><span>Akira Kurosawa</span></li>
+      <li><b>Persona</b><span>Ingmar Bergman</span></li>
+      <li><b>Mouchette</b><span>Robert Bresson</span></li>
+      <li><b>Woman of the Dunes</b><span>Hiroshi Teshigahara</span></li>
+    </ol>
+    <p class="note mono">Written down for the critic Leonid Kozlov, and printed in Sight and Sound in March 1993. Three are by Bergman and two by Bresson.</p>
+  </div>
+</section>
+
+<!-- ============ AFTER HIM ============ -->
+<section class="band ink next" id="after" data-sound="hush" data-label="After him">
+  <div class="wrap">
+    <p class="kicker mono">Since 29 December 1986</p>
+    <h2 class="sect-h" data-words>After him</h2>
+    <ul class="next-list">
+      <li><b>The grave</b><span>He is buried in the Russian cemetery at Sainte-Geneviève-des-Bois, south of Paris. The stone reads: “To the man who saw the Angel.”</span></li>
+      <li><b>Bergman</b><span>“Tarkovsky is for me the greatest, the one who invented a new language, true to the nature of film, as it captures life as a reflection, life as a dream.” Ingmar Bergman, 1986.</span></li>
+      <li><b>Kurosawa</b><span>“He is a poet, I am not.” Akira Kurosawa, 1987.</span></li>
+      <li><b>The Lenin Prize</b><span>The Soviet Union gave it to him in 1990, four years after his death.</span></li>
+      <li><b>3345 Tarkovskij</b><span>An asteroid, found in 1982, carries his name.</span></li>
+      <li><b>The unmade films</b><span>He planned a <em>Hamlet</em>, Dostoevsky's <em>The Idiot</em>, a life of E. T. A. Hoffmann and <em>The Temptation of Saint Anthony</em>. None was filmed.</span></li>
+      <li><b>The Polaroids</b><span>The photographs he took in Russia and Italy were published in English in 2004 as <em>Instant Light</em>.</span></li>
+      <li><b>Forty years</b><span>This page was made on 28 December 2026, the day before the fortieth anniversary of his death.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<footer class="band ink credits-page" id="credits" data-sound="hush" data-label="Credits">
+  <div class="wrap">
+    <p class="end-word" lang="ru" data-fx="ls .5em .08em 0 .5 out | o 0 1 0 .3">Конец</p>
+    <div class="end-cols">
+      <div>
+        <p class="kicker mono">About this page</p>
+        <p>An unofficial tribute made by a fan. It is not affiliated with the family or the estate of Andrei Tarkovsky, or with any studio or distributor of his films. No film stills or posters are used, and no shot from the films is redrawn: each scene is an original picture about its film, built from the real places, the history, the old paintings and the way the film was made. Your browser draws it in code and makes the sound too. It is a sister page of <a href="https://ibrahimfneich.github.io/nolan-life/">Nolan Life</a>, and both owe their shape to <a href="https://kubrick.life/" target="_blank" rel="noopener">kubrick.life</a>.</p>
+        <p class="privacy">Privacy notice: this page keeps nothing on your device, and it has no counters and no advertising. Two companies see your address when you open it: GitHub, which hosts the page and logs visitors' addresses for security, and Google, because the typefaces are loaded from Google Fonts.</p>
+        <button class="ver-btn mono" id="ver" type="button">Version</button>
+      </div>
+      <div>
+        <p class="kicker mono">Pictures</p>
+        <p>Via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Andrei_Tarkovsky_by_Boris_Baldin_(cropped).jpg">Boris Baldin</a> (Tarkovsky, 1980), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Andrey_Tarkovsky_with_air.jpg">Igor Gnevashev, Mos.ru</a> (on the set of Mirror, 1974), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Музей_завражье.jpg">Скульптуры</a> (Zavrazhye), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Tombe_d'Andreï_Tarkovski_(1932–1986).jpg">Antoine Rex</a> (the grave), <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Vasca_Bagno_Vignoni.jpg">Einaz80</a> (Bagno Vignoni), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Galgano_Abbey_interior_03.jpg">Spike</a> (San Galgano), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Närsholmen_juli_2018.jpg">Måns Hagberg</a> (Närsholmen), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Jägala_HEP,_Sept_2009.jpg">Hannu</a> (Jägala), public domain · Arseny Tarkovsky in the 1930s, photographer unknown, public domain. The three paintings are in the public domain, in Google Art Project reproductions. Changes: all are reduced in size, and the photographs in the Life section and the portrait are shown in black and white. The reduced copies stay under the same licences. Everything else on this page is drawn in code.</p>
+      </div>
+      <div>
+        <p class="kicker mono">Sources</p>
+        <p>The films themselves; Andrei Tarkovsky, <em>Sculpting in Time</em>, translated by Kitty Hunter-Blair; his diaries, <em>Time Within Time</em>; Wikipedia film and biography entries in English and Russian; the Criterion Collection; the Festival de Cannes and Venice Biennale records; nostalghia.com, for the diaries, interviews and production records it collects; Sight and Sound; Positif.</p>
+        <p class="privacy">Typefaces: Cormorant Garamond, PT Serif and IBM Plex Mono, each under the SIL Open Font License, served by Google Fonts.</p>
+      </div>
+    </div>
+    <p class="mono end-k">Total running time of this tribute: however long you looked.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="scenes/core.js"></script>
+<script src="scenes/cover.js"></script>
+<script src="scenes/roller.js"></script>
+<script src="scenes/ivan.js"></script>
+<script src="scenes/rublev.js"></script>
+<script src="scenes/solaris.js"></script>
+<script src="scenes/mirror.js"></script>
+<script src="scenes/zone.js"></script>
+<script src="scenes/candle.js"></script>
+<script src="scenes/exile.js"></script>
+<script src="scenes/tree.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
