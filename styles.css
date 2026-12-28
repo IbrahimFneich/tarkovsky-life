@@ -135,7 +135,11 @@ body::after {
 .opener .stage { display: grid; place-items: center; }
 .op-meta { position: absolute; top: 22px; left: var(--gut); right: 70px; display: flex; flex-wrap: wrap; gap: 6px 18px; opacity: .75; }
 .op-title { font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 9vw, 7rem); line-height: 1.02; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding-inline: var(--gut); }
-.op-hz { display: none; }
+/* With motion on, each film's title is drawn on a canvas (scenes/titles.js). The heading stays in the page for
+   screen readers; without motion it is shown as plain type and the canvas is not. */
+.opener .cv { display: none; }
+.fx-on .opener .cv { display: block; }
+.fx-on .opener[data-scene] .op-title { opacity: 0; pointer-events: none; }
 .op-tag { position: absolute; left: var(--gut); bottom: 12svh; max-width: 30ch; font-style: italic; font-weight: 300; font-size: clamp(1.25rem, 2.4vw, 2.1rem); line-height: 1.2; }
 
 .body { padding-block: clamp(80px, 14vh, 170px) clamp(56px, 8vh, 96px); }
@@ -225,7 +229,6 @@ body::after {
 .fx-on .scene > .stage { position: sticky; top: 0; }
 .fx-on [data-fx] { will-change: transform; }
 .fx-on .op-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 0; font-size: min(26svh, calc(122vw / var(--ch, 10))); }
-.fx-on .op-hz { display: block; position: absolute; left: 0; right: 0; top: calc(50% + min(15svh, 9vw)); height: 1px; background: currentColor; opacity: .35; }
 
 /* cover */
 .fx-on .cover .stage { display: grid; place-items: center; padding: 0; height: 100svh; }
@@ -310,7 +313,6 @@ html:not(.fx-on) .readout { display: none; }
   .fx-on .ev { align-content: start; padding-top: 14svh; gap: 14px; }
   .fx-on .ev-f { order: 3; }
   .fx-on .op-title { white-space: normal; width: 100%; box-sizing: border-box; padding-inline: var(--gut) 52px; font-size: clamp(1.8rem, 10vw, 4.6rem); }
-  .fx-on .op-hz { display: none; }
   .fx-on .cover-word { top: 24svh; }
   .fx-on .cover-ph { right: 50%; translate: 50% 0; bottom: 20svh; height: 34svh; }
   .fx-on .cover-ph img { height: calc(34svh - 28px); }
