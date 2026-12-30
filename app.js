@@ -77,8 +77,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.2.0';
+const VER = '1.3.0';
 const NOTES = [
+  ['1.3.0', '2026-12-30', ['With a mouse, the arrow is now a dot that inverts whatever is under it, so it shows on every scene. Over a link or a button it swells into a lens. Phones and tablets are unchanged.']],
   ['1.2.0', '2026-12-29', ['Every film now closes on what happened around it: pictures, one story from the making, and its awards.', 'Two new parts about the man: At home, and Honours.']],
   ['1.1.0', '2026-12-29', ['Each film title now has its own treatment: black water and a flare for Ivan\'s Childhood, stone turning to gold for Andrei Rublev, weightless letters for Solaris, a title read first in a mirror, brown turning green for Stalker, one candle for Nostalghia, fire and then blossom for The Sacrifice.']],
   ['1.0.0', '2026-12-28', ['First version: seven films, each played as one long take that you scroll through, each with its own sound.', 'His diploma film as a prelude, the years of exile, a life in dates, the people he kept working with, and what he left.']],
