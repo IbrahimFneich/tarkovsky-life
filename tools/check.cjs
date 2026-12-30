@@ -5,8 +5,8 @@
 //   NODE_PATH=$(npm root -g) node tools/check.cjs [--base URL] [--sound]
 //
 // It reports: page errors, files that did not load, scenes that threw, a scene hook with no scene behind it,
-// sideways overflow, hosts other than the page's own and Google Fonts, and a version that does not match the
-// newest release note. Exit code 1 when any of them is found.
+// sideways overflow, hosts other than the page's own and Google Fonts, a version that does not match the
+// newest release note, and a cursor dot that does not follow the mouse. Exit code 1 when any of them is found.
 // With --sound it also presses the sound button, starts every sound bed in turn and measures its level, and walks
 // every scene from start to end in small steps so that each one-shot sound fires once. Nobody can hear a hidden
 // browser, so this only proves that the sound code runs and that no bed is silent or far louder than the others.
@@ -31,6 +31,16 @@ const OK_HOSTS = [new URL(base).host, 'fonts.googleapis.com', 'fonts.gstatic.com
     const resp = await page.goto(base, { waitUntil: 'load' });
     if (!resp || !resp.ok() || !(await page.evaluate(() => !!window.LIFE))) { bad(`the page did not load from ${base} (status ${resp ? resp.status() : 'none'})`); await ctx.close(); continue; }
     await page.waitForTimeout(800);
+    // The cursor: with a mouse a dot follows it, swells on a button and hides the arrow. A phone has no dot.
+    if (name === 'phone') { if (await page.evaluate(() => !!document.querySelector('.cur'))) bad('the cursor dot is drawn on a phone'); }
+    else {
+      const box = await page.locator('#menu-btn').boundingBox();
+      await page.mouse.move(box.x - 200, box.y + 200);
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForTimeout(300);
+      const cur = await page.evaluate(() => { const d = document.querySelector('.cur-dot'); return d ? `${getComputedStyle(d).opacity} ${d.classList.contains('on')} ${getComputedStyle(document.body).cursor}` : 'missing'; });
+      if (cur !== '1 true none') bad(`cursor dot on the menu button: expected "1 true none" (shown, swollen, arrow hidden), got "${cur}"`);
+    }
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < height; y += viewport.height * 2.5) { // every scene gets several frames on the way down
       await page.evaluate((v) => scrollTo(0, v), y);
